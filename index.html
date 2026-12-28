@@ -488,7 +488,7 @@
         }
 
         .project-img::before {
-            content: "SMART PARKING SYSTEM";
+            content: attr(data-title);
             position: absolute;
             top: 0;
             left: 0;
@@ -502,6 +502,8 @@
             font-weight: bold;
             color: var(--accent-color);
             text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+            text-align: center;
+            padding: 0 15px;
         }
 
         .project-content {
@@ -930,7 +932,7 @@
         <div id="particles-js"></div>
         <div class="container">
             <div class="hero-content">
-                <h1>Hey, I'm Roger<br><span>B.Tech IT Student & Tech Enthusiast</span></h1>
+                <h1>Hey, I'm Roger<br><span>Pre-Final Year B.Tech IT Student & Tech Enthusiast</span></h1>
                 <p class="tagline">I love building smart systems and exploring modern technologies.</p>
                 <div class="typewriter">
                     <span class="typewriter-text"></span>
@@ -945,7 +947,7 @@
             <h2>About Me</h2>
             <div class="about-content">
                 <div class="about-text">
-                    <p>I'm a passionate B.Tech Information Technology student with a strong interest in software development, emerging technologies, and problem-solving. My journey in tech started with curiosity about how things work, and it has evolved into a drive to create innovative solutions.</p>
+                    <p>I'm a passionate pre-final year B.Tech Information Technology student with a strong interest in software development, AI/ML, emerging technologies, and problem-solving. My journey in tech started with curiosity about how things work, and it has evolved into a drive to create innovative solutions.</p>
                     <p>I enjoy exploring different programming languages and frameworks, always looking for opportunities to expand my knowledge and apply my skills to real-world challenges. When I'm not coding, you can find me reading about the latest tech trends or working on personal projects.</p>
                     <p>My goal is to become a skilled software developer who can contribute to meaningful projects that make a positive impact.</p>
                 </div>
@@ -1137,7 +1139,7 @@
             <h2>Projects</h2>
             <div class="projects-container">
                 <div class="project-card fade-in">
-                    <div class="project-img"></div>
+                    <div class="project-img" data-title="SMART PARKING SYSTEM"></div>
                     <div class="project-content">
                         <h3>Smart Car Parking System</h3>
                         <p>An Object-Oriented Programming project developed with Java that simulates a smart parking system with automated slot allocation and payment processing. The system efficiently manages parking spaces and provides real-time availability information.</p>
@@ -1147,9 +1149,44 @@
                         </div>
                     </div>
                 </div>
+                <div class="project-card fade-in">
+                    <div class="project-img" data-title="CROP DISEASE AI"></div>
+                    <div class="project-content">
+                        <h3>Explainable Crop Disease Detection AI</h3>
+                        <p>An end-to-end explainable AI web application built with PyTorch and Flask for agriculture. Combines U-Net leaf segmentation to remove background clutter, MobileNetV2 classification across 38 plant disease classes, Grad-CAM visual heatmap explanations, and actionable disease management guidance.</p>
+                        <div class="project-links">
+                            <button class="btn btn-small view-project-info" data-project="crop-disease">View Details</button>
+                            <a href="https://github.com/RogerColin/crop-disease-ai" target="_blank" rel="noopener noreferrer" class="btn btn-small">Source Code</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-img" data-title="RAG CHATBOT"></div>
+                    <div class="project-content">
+                        <h3>RAG-Based PDF Chatbot</h3>
+                        <p>A Retrieval-Augmented Generation (RAG) chatbot built with Python and Streamlit that processes uploaded PDFs into overlapping text chunks, stores embeddings in ChromaDB for semantic retrieval, and generates accurate, context-aware answers using Groq LLM.</p>
+                        <div class="project-links">
+                            <button class="btn btn-small view-project-info" data-project="rag-chatbot">View Details</button>
+                            <a href="https://github.com/RogerColin/RAG-Chat-bot" target="_blank" rel="noopener noreferrer" class="btn btn-small">Source Code</a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
+
+    <!-- Project Info Modal (Crop Disease AI & RAG Chatbot) -->
+    <div class="modal" id="project-info-modal">
+        <div class="modal-content project-modal-content">
+            <div class="modal-header">
+                <h3 id="project-info-title">Project Details</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="project-modal-body" style="padding: 30px; overflow-y: auto;">
+                <div id="project-info-body"></div>
+            </div>
+        </div>
+    </div>
 
     <!-- Project Modal -->
     <div class="modal" id="project-modal">
@@ -1252,7 +1289,7 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <p>&copy; 2025 Juran Roger. All Rights Reserved.</p>
+            <p>&copy; 2026 Juran Roger. All Rights Reserved.</p>
         </div>
     </footer>
 
@@ -1684,17 +1721,77 @@ public class SmartParkingSystem {
                 });
             });
 
+            // Project Info Modal Functionality (Crop Disease AI & RAG Chatbot)
+            const projectInfoModal = document.getElementById('project-info-modal');
+            const projectInfoTitle = document.getElementById('project-info-title');
+            const projectInfoBody = document.getElementById('project-info-body');
+            const viewProjectInfoButtons = document.querySelectorAll('.view-project-info');
+
+            const projectDetails = {
+                'crop-disease': {
+                    title: 'Explainable Crop Disease Detection AI',
+                    html: `
+                        <div class="parking-demo" style="text-align: left; max-width: 850px; margin: 0 auto;">
+                            <h3>Overview</h3>
+                            <p>An end-to-end explainable AI web application built to help farmers and growers detect crop diseases early and understand <em>why</em> the model made its prediction.</p>
+                            <h3>What I Built</h3>
+                            <ul style="margin: 0 0 20px 20px; line-height: 1.8;">
+                                <li><strong>U-Net Leaf Segmentation (PyTorch):</strong> Isolates the leaf and removes soil, hands, or field background clutter before classification.</li>
+                                <li><strong>MobileNetV2 Classifier:</strong> Classifies segmented leaves across <strong>38 PlantVillage crop/disease classes</strong> (14 plant species) with Top-1 and Top-3 confidence scores.</li>
+                                <li><strong>Grad-CAM Explainability:</strong> Generates visual heatmap overlays highlighting the exact leaf lesions driving each prediction.</li>
+                                <li><strong>Flask API &amp; Web UI:</strong> Hardened upload API (10 MB limit, Pillow verification, restricted CORS) serving Original, Segmented, and Grad-CAM views alongside tailored disease management advice.</li>
+                            </ul>
+                            <h3>Tech Stack</h3>
+                            <p>Python, PyTorch, Torchvision, Flask, U-Net, MobileNetV2, Grad-CAM, HTML/CSS/JavaScript</p>
+                            <a href="https://github.com/RogerColin/crop-disease-ai" target="_blank" rel="noopener noreferrer" class="btn btn-small">View on GitHub</a>
+                        </div>
+                    `
+                },
+                'rag-chatbot': {
+                    title: 'RAG-Based PDF Chatbot',
+                    html: `
+                        <div class="parking-demo" style="text-align: left; max-width: 850px; margin: 0 auto;">
+                            <h3>Overview</h3>
+                            <p>A Retrieval-Augmented Generation (RAG) document assistant that lets users upload PDFs and ask natural-language questions grounded strictly in the document content.</p>
+                            <h3>What I Built</h3>
+                            <ul style="margin: 0 0 20px 20px; line-height: 1.8;">
+                                <li><strong>PDF Ingestion Pipeline (<code>ingest.py</code>):</strong> Extracts text using <code>pypdf</code>, splits documents into overlapping 1,000-character chunks (200-character overlap), and indexes them with unique IDs.</li>
+                                <li><strong>Vector Database Retrieval (<code>chat.py</code>):</strong> Uses <strong>ChromaDB</strong> persistent vector storage to perform semantic similarity search and retrieve the top 3 relevant chunks per query.</li>
+                                <li><strong>LLM Response Generation:</strong> Integrates the <strong>Groq API</strong> (<code>qwen/qwen3-32b</code>) with low-temperature grounded prompting so answers stay accurate and concise.</li>
+                                <li><strong>Streamlit Dark-Theme UI (<code>app.py</code>):</strong> Custom dark-themed chat interface with PDF upload, indexing status indicator, and chat history management.</li>
+                            </ul>
+                            <h3>Tech Stack</h3>
+                            <p>Python, Streamlit, ChromaDB, Groq LLM API, pypdf, python-dotenv</p>
+                            <a href="https://github.com/RogerColin/RAG-Chat-bot" target="_blank" rel="noopener noreferrer" class="btn btn-small">View on GitHub</a>
+                        </div>
+                    `
+                }
+            };
+
+            viewProjectInfoButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const key = this.getAttribute('data-project');
+                    const data = projectDetails[key];
+                    if (data) {
+                        projectInfoTitle.textContent = data.title;
+                        projectInfoBody.innerHTML = data.html;
+                        projectInfoModal.classList.add('active');
+                    }
+                });
+            });
+
             // Close modals
             closeModal.forEach(button => {
                 button.addEventListener('click', function() {
                     modal.classList.remove('active');
                     projectModal.classList.remove('active');
+                    projectInfoModal.classList.remove('active');
                     pdfViewer.src = '';
                 });
             });
 
             // Close modal when clicking outside
-            [modal, projectModal].forEach(modalElement => {
+            [modal, projectModal, projectInfoModal].forEach(modalElement => {
                 modalElement.addEventListener('click', function(e) {
                     if (e.target === modalElement) {
                         modalElement.classList.remove('active');
